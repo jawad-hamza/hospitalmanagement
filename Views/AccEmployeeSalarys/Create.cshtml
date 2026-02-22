@@ -1,0 +1,77 @@
+@model hospitalproject.Models.AccEmployeeSalary
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>AccEmployeeSalary</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="EmployeeId" class="control-label"></label>
+                <select asp-for="EmployeeId" class ="form-control" asp-items="ViewBag.EmployeeId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Dayoff" class="control-label"></label>
+                <input asp-for="Dayoff" class="form-control" />
+                <span asp-validation-for="Dayoff" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IssueDate" class="control-label"></label>
+                <input asp-for="IssueDate" class="form-control" />
+                <span asp-validation-for="IssueDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CurrentSalary" class="control-label"></label>
+                <input asp-for="CurrentSalary" class="form-control" />
+                <span asp-validation-for="CurrentSalary" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Deduction" class="control-label"></label>
+                <input asp-for="Deduction" class="form-control" />
+                <span asp-validation-for="Deduction" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DeductionReason" class="control-label"></label>
+                <input asp-for="DeductionReason" class="form-control" />
+                <span asp-validation-for="DeductionReason" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AdvanceRemains" class="control-label"></label>
+                <input asp-for="AdvanceRemains" class="form-control" />
+                <span asp-validation-for="AdvanceRemains" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NetSalary" class="control-label"></label>
+                <input asp-for="NetSalary" class="form-control" />
+                <span asp-validation-for="NetSalary" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Modifier" class="control-label"></label>
+                <input asp-for="Modifier" class="form-control" />
+                <span asp-validation-for="Modifier" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LastModified" class="control-label"></label>
+                <input asp-for="LastModified" class="form-control" />
+                <span asp-validation-for="LastModified" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

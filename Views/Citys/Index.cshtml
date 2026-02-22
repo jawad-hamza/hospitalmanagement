@@ -1,0 +1,47 @@
+@model IEnumerable<hospitalproject.Models.City>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.CityName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DbStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ByDefault)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CityName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DbStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ByDefault)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.CityCode">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.CityCode">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.CityCode">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

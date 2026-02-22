@@ -1,0 +1,47 @@
+@model hospitalproject.Models.TotalAc
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>TotalAc</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="SaleId" class="control-label"></label>
+                <select asp-for="SaleId" class ="form-control" asp-items="ViewBag.SaleId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Comession" class="control-label"></label>
+                <input asp-for="Comession" class="form-control" />
+                <span asp-validation-for="Comession" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Tac" class="control-label"></label>
+                <input asp-for="Tac" class="form-control" />
+                <span asp-validation-for="Tac" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Remaining" class="control-label"></label>
+                <input asp-for="Remaining" class="form-control" />
+                <span asp-validation-for="Remaining" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

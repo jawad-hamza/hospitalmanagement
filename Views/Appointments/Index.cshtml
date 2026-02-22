@@ -1,0 +1,155 @@
+@model IEnumerable<hospitalproject.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RefDoctId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Policy)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Fee)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Discount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Total)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TokenNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TokenDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TokenStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Remarks)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OrgCode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Bp)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Hr)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ServiceRecord)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Rhfrom)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RhtoId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SystemLocId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SystemMac)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Served)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UserId)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PatientId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RefDoctId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Policy)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fee)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Discount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Total)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TokenNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TokenDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TokenStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PatientStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Remarks)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrgCode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Bp)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Hr)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ServiceRecord)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Rhfrom)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RhtoId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SystemLocId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SystemMac)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Served)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserId)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ApId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ApId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ApId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

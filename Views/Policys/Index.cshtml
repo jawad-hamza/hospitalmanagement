@@ -1,0 +1,65 @@
+@model IEnumerable<hospitalproject.Models.Policy>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Pname)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Color)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Fee)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PercentageTest)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OldPolicyId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsChangeable)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Pname)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Color)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fee)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PercentageTest)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OldPolicyId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsChangeable)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Pid">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Pid">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Pid">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

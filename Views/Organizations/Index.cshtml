@@ -1,0 +1,113 @@
+@model IEnumerable<hospitalproject.Models.Organization>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.OrgName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OrgAddress)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OrgPhone1)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OrgPhone2)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OrgCell)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OrgEmail)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OrgSite)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OrgPic)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OrgLogo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ShortCode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DefaultFee)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DefaultPrints)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DefaultPage)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OrgPhone)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrgName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrgAddress)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrgPhone1)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrgPhone2)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrgCell)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrgEmail)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrgSite)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrgPic)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrgLogo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ShortCode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DefaultFee)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DefaultPrints)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DefaultPage)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrgPhone)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.OrgCode">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.OrgCode">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.OrgCode">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

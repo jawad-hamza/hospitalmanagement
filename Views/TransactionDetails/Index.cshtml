@@ -1,0 +1,149 @@
+@model IEnumerable<hospitalproject.Models.TransactionDetail>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TrsId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TestId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TestName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TestValue)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UpperLimit)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LowerLimit)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Amount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Discount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NetTotal)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AppxDays)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AppxHours)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AppxMinuts)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Remarks)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LastModified)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeptId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Group)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Modifier)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Executed)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TestDept)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TrsId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TestId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TestName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TestValue)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UpperLimit)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LowerLimit)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Amount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Discount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NetTotal)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AppxDays)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AppxHours)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AppxMinuts)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Remarks)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LastModified)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeptId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Group)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Modifier)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Executed)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TestDept)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.TrsDetailId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.TrsDetailId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.TrsDetailId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

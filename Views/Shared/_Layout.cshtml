@@ -1,0 +1,774 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HMS</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <aside id="sidebar-wrapper" class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-hospital"></i>
+                <span class="sidebar-text">HMS</span>
+                <button id="menu-toggle" class="sidebar-toggle" title="Collapse menu">
+                    <i class="fas fa-angles-left"></i>
+                </button>
+            </div>
+            <ul class="nav flex-column sidebar-nav">
+                <!-- Dashboard -->
+                <li class="nav-item">
+                    <a class="nav-link @(currentController == "Home" ? "active" : "")"
+                       asp-controller="Home" asp-action="Index"
+                       title="Dashboard">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="sidebar-text">Dashboard</span>
+                    </a>
+                </li>
+
+                <!-- Patient Management -->
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="collapse" href="#patientMenu" role="button" title="Patient Management">
+                        <i class="fas fa-user-injured"></i>
+                        <span class="sidebar-text">Patient Management</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <div class="collapse @(currentController == "Patients" || currentController == "Appointments" || currentController == "MedicalData" || currentController == "PatientLists" || currentController == "Treatments" || currentController == "AntenatalTests" ? "show" : "")"
+                         id="patientMenu">
+                        <ul class="submenu">
+                            <li>
+                                <a class="nav-link @(currentController == "Patients" ? "active" : "")"
+                                   asp-controller="Patients" asp-action="Index"
+                                   title="Patients">
+                                    <i class="fas fa-hospital-user"></i>
+                                    <span class="sidebar-text">Patients</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Appointments" ? "active" : "")"
+                                   asp-controller="Appointments" asp-action="Index"
+                                   title="Appointments">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span class="sidebar-text">Appointments</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "MedicalData" ? "active" : "")"
+                                   asp-controller="MedicalData" asp-action="Index"
+                                   title="Medical Records">
+                                    <i class="fas fa-file-medical"></i>
+                                    <span class="sidebar-text">Medical Records</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "PatientLists" ? "active" : "")"
+                                   asp-controller="PatientLists" asp-action="Index"
+                                   title="Patient Lists">
+                                    <i class="fas fa-list"></i>
+                                    <span class="sidebar-text">Patient Lists</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Treatments" ? "active" : "")"
+                                   asp-controller="Treatments" asp-action="Index"
+                                   title="Treatments">
+                                    <i class="fas fa-syringe"></i>
+                                    <span class="sidebar-text">Treatments</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "AntenatalTests" ? "active" : "")"
+                                   asp-controller="AntenatalTests" asp-action="Index"
+                                   title="Antenatal Tests">
+                                    <i class="fas fa-baby"></i>
+                                    <span class="sidebar-text">Antenatal Tests</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Staff Management -->
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="collapse" href="#staffMenu" role="button" title="Staff Management">
+                        <i class="fas fa-user-doctor"></i>
+                        <span class="sidebar-text">Staff Management</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <div class="collapse @(currentController == "Doctors" || currentController == "Employees" || currentController == "Departments" || currentController == "MainDepartments" || currentController == "Designations" ? "show" : "")"
+                         id="staffMenu">
+                        <ul class="submenu">
+                            <li>
+                                <a class="nav-link @(currentController == "Doctors" ? "active" : "")"
+                                   asp-controller="Doctors" asp-action="Index"
+                                   title="Doctors">
+                                    <i class="fas fa-stethoscope"></i>
+                                    <span class="sidebar-text">Doctors</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Employees" ? "active" : "")"
+                                   asp-controller="Employees" asp-action="Index"
+                                   title="Employees">
+                                    <i class="fas fa-users"></i>
+                                    <span class="sidebar-text">Employees</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Departments" ? "active" : "")"
+                                   asp-controller="Departments" asp-action="Index"
+                                   title="Departments">
+                                    <i class="fas fa-building"></i>
+                                    <span class="sidebar-text">Departments</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "MainDepartments" ? "active" : "")"
+                                   asp-controller="MainDepartments" asp-action="Index"
+                                   title="Main Departments">
+                                    <i class="fas fa-sitemap"></i>
+                                    <span class="sidebar-text">Main Departments</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Designations" ? "active" : "")"
+                                   asp-controller="Designations" asp-action="Index"
+                                   title="Designations">
+                                    <i class="fas fa-id-badge"></i>
+                                    <span class="sidebar-text">Designations</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Laboratory -->
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="collapse" href="#labMenu" role="button" title="Laboratory">
+                        <i class="fas fa-flask"></i>
+                        <span class="sidebar-text">Laboratory</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <div class="collapse @(currentController == "Tests" || currentController == "TestTemps" || currentController == "TestTools" || currentController == "Results" || currentController == "TestInvoices" || currentController == "VwLabReports" ? "show" : "")"
+                         id="labMenu">
+                        <ul class="submenu">
+                            <li>
+                                <a class="nav-link @(currentController == "Tests" ? "active" : "")"
+                                   asp-controller="Tests" asp-action="Index"
+                                   title="Tests">
+                                    <i class="fas fa-vial"></i>
+                                    <span class="sidebar-text">Tests</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "TestTemps" ? "active" : "")"
+                                   asp-controller="TestTemps" asp-action="Index"
+                                   title="Test Templates">
+                                    <i class="fas fa-clipboard-list"></i>
+                                    <span class="sidebar-text">Test Templates</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "TestTools" ? "active" : "")"
+                                   asp-controller="TestTools" asp-action="Index"
+                                   title="Test Tools">
+                                    <i class="fas fa-tools"></i>
+                                    <span class="sidebar-text">Test Tools</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Results" ? "active" : "")"
+                                   asp-controller="Results" asp-action="Index"
+                                   title="Results">
+                                    <i class="fas fa-file-lines"></i>
+                                    <span class="sidebar-text">Results</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "TestInvoices" ? "active" : "")"
+                                   asp-controller="TestInvoices" asp-action="Index"
+                                   title="Test Invoices">
+                                    <i class="fas fa-file-invoice"></i>
+                                    <span class="sidebar-text">Test Invoices</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "VwLabReports" ? "active" : "")"
+                                   asp-controller="VwLabReports" asp-action="Index"
+                                   title="Lab Reports">
+                                    <i class="fas fa-microscope"></i>
+                                    <span class="sidebar-text">Lab Reports</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Inventory Management -->
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="collapse" href="#inventoryMenu" role="button" title="Inventory">
+                        <i class="fas fa-boxes-stacked"></i>
+                        <span class="sidebar-text">Inventory</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <div class="collapse @(currentController == "InvItems" || currentController == "InvPurchases" || currentController == "InvSales" || currentController == "InvOrders" || currentController == "DemondOrders" || currentController == "Suppliers" || currentController == "Categories" || currentController == "Groups" ? "show" : "")"
+                         id="inventoryMenu">
+                        <ul class="submenu">
+                            <li>
+                                <a class="nav-link @(currentController == "InvItems" ? "active" : "")"
+                                   asp-controller="InvItems" asp-action="Index"
+                                   title="Items">
+                                    <i class="fas fa-box"></i>
+                                    <span class="sidebar-text">Items</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "InvPurchases" ? "active" : "")"
+                                   asp-controller="InvPurchases" asp-action="Index"
+                                   title="Purchases">
+                                    <i class="fas fa-cart-shopping"></i>
+                                    <span class="sidebar-text">Purchases</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "InvSales" ? "active" : "")"
+                                   asp-controller="InvSales" asp-action="Index"
+                                   title="Sales">
+                                    <i class="fas fa-cash-register"></i>
+                                    <span class="sidebar-text">Sales</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "InvOrders" ? "active" : "")"
+                                   asp-controller="InvOrders" asp-action="Index"
+                                   title="Orders">
+                                    <i class="fas fa-clipboard-check"></i>
+                                    <span class="sidebar-text">Orders</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "DemondOrders" ? "active" : "")"
+                                   asp-controller="DemondOrders" asp-action="Index"
+                                   title="Demand Orders">
+                                    <i class="fas fa-bell"></i>
+                                    <span class="sidebar-text">Demand Orders</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Suppliers" ? "active" : "")"
+                                   asp-controller="Suppliers" asp-action="Index"
+                                   title="Suppliers">
+                                    <i class="fas fa-truck"></i>
+                                    <span class="sidebar-text">Suppliers</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Categories" ? "active" : "")"
+                                   asp-controller="Categories" asp-action="Index"
+                                   title="Categories">
+                                    <i class="fas fa-tags"></i>
+                                    <span class="sidebar-text">Categories</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Groups" ? "active" : "")"
+                                   asp-controller="Groups" asp-action="Index"
+                                   title="Groups">
+                                    <i class="fas fa-layer-group"></i>
+                                    <span class="sidebar-text">Groups</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Accounts & Finance -->
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="collapse" href="#financeMenu" role="button" title="Accounts & Finance">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span class="sidebar-text">Accounts & Finance</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <div class="collapse @(currentController == "Accounts" || currentController == "Transactions" || currentController == "Vouchers" || currentController == "ExpenseTypes" || currentController == "Advances" || currentController == "AccEmployeeSalaries" || currentController == "FinancialYears" || currentController == "Fees" ? "show" : "")"
+                         id="financeMenu">
+                        <ul class="submenu">
+                            <li>
+                                <a class="nav-link @(currentController == "Accounts" ? "active" : "")"
+                                   asp-controller="Accounts" asp-action="Index"
+                                   title="Chart of Accounts">
+                                    <i class="fas fa-book"></i>
+                                    <span class="sidebar-text">Chart of Accounts</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Transactions" ? "active" : "")"
+                                   asp-controller="Transactions" asp-action="Index"
+                                   title="Transactions">
+                                    <i class="fas fa-exchange-alt"></i>
+                                    <span class="sidebar-text">Transactions</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Vouchers" ? "active" : "")"
+                                   asp-controller="Vouchers" asp-action="Index"
+                                   title="Vouchers">
+                                    <i class="fas fa-receipt"></i>
+                                    <span class="sidebar-text">Vouchers</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "ExpenseTypes" ? "active" : "")"
+                                   asp-controller="ExpenseTypes" asp-action="Index"
+                                   title="Expense Types">
+                                    <i class="fas fa-wallet"></i>
+                                    <span class="sidebar-text">Expense Types</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Advances" ? "active" : "")"
+                                   asp-controller="Advances" asp-action="Index"
+                                   title="Advances">
+                                    <i class="fas fa-hand-holding-dollar"></i>
+                                    <span class="sidebar-text">Advances</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "AccEmployeeSalaries" ? "active" : "")"
+                                   asp-controller="AccEmployeeSalaries" asp-action="Index"
+                                   title="Employee Salaries">
+                                    <i class="fas fa-money-check"></i>
+                                    <span class="sidebar-text">Employee Salaries</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "FinancialYears" ? "active" : "")"
+                                   asp-controller="FinancialYears" asp-action="Index"
+                                   title="Financial Years">
+                                    <i class="fas fa-calendar-days"></i>
+                                    <span class="sidebar-text">Financial Years</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Fees" ? "active" : "")"
+                                   asp-controller="Fees" asp-action="Index"
+                                   title="Fees">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span class="sidebar-text">Fees</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Reports -->
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="collapse" href="#reportsMenu" role="button" title="Reports">
+                        <i class="fas fa-file-pdf"></i>
+                        <span class="sidebar-text">Reports</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <div class="collapse @(currentController == "ReportPortals" || currentController == "AppointmentsViews" || currentController == "DepartmentalViews" || currentController == "TestsSummaryPolicywises" || currentController == "VRagPatientVisitSummaries" || currentController == "VRagClinicalNotes" ? "show" : "")"
+                         id="reportsMenu">
+                        <ul class="submenu">
+                            <li>
+                                <a class="nav-link @(currentController == "ReportPortals" ? "active" : "")"
+                                   asp-controller="ReportPortals" asp-action="Index"
+                                   title="Report Portal">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span class="sidebar-text">Report Portal</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "AppointmentsViews" ? "active" : "")"
+                                   asp-controller="AppointmentsViews" asp-action="Index"
+                                   title="Appointments Report">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span class="sidebar-text">Appointments Report</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "DepartmentalViews" ? "active" : "")"
+                                   asp-controller="DepartmentalViews" asp-action="Index"
+                                   title="Departmental Report">
+                                    <i class="fas fa-building-columns"></i>
+                                    <span class="sidebar-text">Departmental Report</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "TestsSummaryPolicywises" ? "active" : "")"
+                                   asp-controller="TestsSummaryPolicywises" asp-action="Index"
+                                   title="Tests Summary">
+                                    <i class="fas fa-vials"></i>
+                                    <span class="sidebar-text">Tests Summary</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "VRagPatientVisitSummaries" ? "active" : "")"
+                                   asp-controller="VRagPatientVisitSummaries" asp-action="Index"
+                                   title="Patient Visit Summary">
+                                    <i class="fas fa-person-walking"></i>
+                                    <span class="sidebar-text">Patient Visit Summary</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "VRagClinicalNotes" ? "active" : "")"
+                                   asp-controller="VRagClinicalNotes" asp-action="Index"
+                                   title="Clinical Notes">
+                                    <i class="fas fa-notes-medical"></i>
+                                    <span class="sidebar-text">Clinical Notes</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- System Settings -->
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="collapse" href="#settingsMenu" role="button" title="System Settings">
+                        <i class="fas fa-gear"></i>
+                        <span class="sidebar-text">System Settings</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <div class="collapse @(currentController == "Organizations" || currentController == "SystemLocations" || currentController == "SystemRegistrations" || currentController == "Locations" || currentController == "Cities" || currentController == "Countries" || currentController == "Districts" || currentController == "Tehseels" || currentController == "Villages" || currentController == "Timings" || currentController == "Companies" || currentController == "Vehicles" ? "show" : "")"
+                         id="settingsMenu">
+                        <ul class="submenu">
+                            <li>
+                                <a class="nav-link @(currentController == "Organizations" ? "active" : "")"
+                                   asp-controller="Organizations" asp-action="Index"
+                                   title="Organizations">
+                                    <i class="fas fa-hospital"></i>
+                                    <span class="sidebar-text">Organizations</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "SystemLocations" ? "active" : "")"
+                                   asp-controller="SystemLocations" asp-action="Index"
+                                   title="System Locations">
+                                    <i class="fas fa-map-location"></i>
+                                    <span class="sidebar-text">System Locations</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "SystemRegistrations" ? "active" : "")"
+                                   asp-controller="SystemRegistrations" asp-action="Index"
+                                   title="System Registration">
+                                    <i class="fas fa-registered"></i>
+                                    <span class="sidebar-text">System Registration</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Countries" ? "active" : "")"
+                                   asp-controller="Countries" asp-action="Index"
+                                   title="Countries">
+                                    <i class="fas fa-flag"></i>
+                                    <span class="sidebar-text">Countries</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Cities" ? "active" : "")"
+                                   asp-controller="Cities" asp-action="Index"
+                                   title="Cities">
+                                    <i class="fas fa-city"></i>
+                                    <span class="sidebar-text">Cities</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Districts" ? "active" : "")"
+                                   asp-controller="Districts" asp-action="Index"
+                                   title="Districts">
+                                    <i class="fas fa-map"></i>
+                                    <span class="sidebar-text">Districts</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Tehseels" ? "active" : "")"
+                                   asp-controller="Tehseels" asp-action="Index"
+                                   title="Tehseels">
+                                    <i class="fas fa-location-dot"></i>
+                                    <span class="sidebar-text">Tehseels</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Villages" ? "active" : "")"
+                                   asp-controller="Villages" asp-action="Index"
+                                   title="Villages">
+                                    <i class="fas fa-house"></i>
+                                    <span class="sidebar-text">Villages</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Locations" ? "active" : "")"
+                                   asp-controller="Locations" asp-action="Index"
+                                   title="Locations">
+                                    <i class="fas fa-map-pin"></i>
+                                    <span class="sidebar-text">Locations</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Timings" ? "active" : "")"
+                                   asp-controller="Timings" asp-action="Index"
+                                   title="Timings">
+                                    <i class="fas fa-clock"></i>
+                                    <span class="sidebar-text">Timings</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Companies" ? "active" : "")"
+                                   asp-controller="Companies" asp-action="Index"
+                                   title="Companies">
+                                    <i class="fas fa-briefcase"></i>
+                                    <span class="sidebar-text">Companies</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Vehicles" ? "active" : "")"
+                                   asp-controller="Vehicles" asp-action="Index"
+                                   title="Vehicles">
+                                    <i class="fas fa-car"></i>
+                                    <span class="sidebar-text">Vehicles</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Administration -->
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="collapse" href="#adminMenu" role="button" title="Administration">
+                        <i class="fas fa-user-shield"></i>
+                        <span class="sidebar-text">Administration</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <div class="collapse @(currentController == "Logins" || currentController == "UserPermissions" || currentController == "UserLogs" || currentController == "Policies" || currentController == "Clients" || currentController == "RefHospitals" ? "show" : "")"
+                         id="adminMenu">
+                        <ul class="submenu">
+                            <li>
+                                <a class="nav-link @(currentController == "Logins" ? "active" : "")"
+                                   asp-controller="Logins" asp-action="Index"
+                                   title="Users">
+                                    <i class="fas fa-users-gear"></i>
+                                    <span class="sidebar-text">Users</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "UserPermissions" ? "active" : "")"
+                                   asp-controller="UserPermissions" asp-action="Index"
+                                   title="User Permissions">
+                                    <i class="fas fa-key"></i>
+                                    <span class="sidebar-text">User Permissions</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "UserLogs" ? "active" : "")"
+                                   asp-controller="UserLogs" asp-action="Index"
+                                   title="User Logs">
+                                    <i class="fas fa-clipboard-list"></i>
+                                    <span class="sidebar-text">User Logs</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Policies" ? "active" : "")"
+                                   asp-controller="Policies" asp-action="Index"
+                                   title="Policies">
+                                    <i class="fas fa-shield-halved"></i>
+                                    <span class="sidebar-text">Policies</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "Clients" ? "active" : "")"
+                                   asp-controller="Clients" asp-action="Index"
+                                   title="Clients">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span class="sidebar-text">Clients</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-link @(currentController == "RefHospitals" ? "active" : "")"
+                                   asp-controller="RefHospitals" asp-action="Index"
+                                   title="Referring Hospitals">
+                                    <i class="fas fa-hospital-user"></i>
+                                    <span class="sidebar-text">Referring Hospitals</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Page Content -->
+        <main id="page-content-wrapper">
+            <nav class="topbar">
+                <div class="topbar-title">
+                    Hospital Management System
+                </div>
+            </nav>
+            <div class="content-area">
+                <div class="card">
+                    <div class="card-body">
+                        @RenderBody()
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Sidebar Backdrop for Mobile -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // WordPress-style collapsible sidebar
+        (function() {
+            const wrapper = document.getElementById("wrapper");
+            const sidebar = document.getElementById("sidebar-wrapper");
+            const menuToggle = document.getElementById("menu-toggle");
+            const backdrop = document.getElementById("sidebarBackdrop");
+            const isMobile = () => window.innerWidth <= 768;
+
+            // Toggle sidebar collapse
+            function toggleSidebar() {
+                if (isMobile()) {
+                    // Mobile: show/hide with backdrop
+                    wrapper.classList.toggle("sidebar-open");
+                    if (wrapper.classList.contains("sidebar-open")) {
+                        backdrop.classList.add("show");
+                        document.body.style.overflow = "hidden";
+                    } else {
+                        backdrop.classList.remove("show");
+                        document.body.style.overflow = "";
+                    }
+                } else {
+                    // Desktop: collapse to icon-only
+                    wrapper.classList.toggle("sidebar-collapsed");
+
+                    // Close all submenus when collapsing
+                    if (wrapper.classList.contains("sidebar-collapsed")) {
+                        document.querySelectorAll('.sidebar .collapse.show').forEach(collapse => {
+                            bootstrap.Collapse.getInstance(collapse)?.hide();
+                        });
+                    }
+
+                    // Save state to localStorage
+                    localStorage.setItem('sidebarCollapsed', wrapper.classList.contains("sidebar-collapsed"));
+                }
+
+                // Rotate toggle icon
+                const icon = menuToggle.querySelector('i');
+                if (wrapper.classList.contains("sidebar-collapsed")) {
+                    icon.classList.remove('fa-angles-left');
+                    icon.classList.add('fa-angles-right');
+                } else {
+                    icon.classList.remove('fa-angles-right');
+                    icon.classList.add('fa-angles-left');
+                }
+            }
+
+            // Menu button click
+            menuToggle.addEventListener("click", function(e) {
+                e.preventDefault();
+                toggleSidebar();
+            });
+
+            // Backdrop click - close sidebar on mobile
+            backdrop.addEventListener("click", function() {
+                if (isMobile() && wrapper.classList.contains("sidebar-open")) {
+                    toggleSidebar();
+                }
+            });
+
+            // Accordion behavior - close other menus when one opens
+            const collapseElements = document.querySelectorAll('.sidebar .collapse');
+            collapseElements.forEach(collapse => {
+                collapse.addEventListener('show.bs.collapse', function() {
+                    // Don't allow opening submenus when sidebar is collapsed on desktop
+                    if (!isMobile() && wrapper.classList.contains("sidebar-collapsed")) {
+                        return false;
+                    }
+
+                    // Close all other collapse elements
+                    collapseElements.forEach(otherCollapse => {
+                        if (otherCollapse !== collapse && otherCollapse.classList.contains('show')) {
+                            const bsCollapse = bootstrap.Collapse.getInstance(otherCollapse);
+                            if (bsCollapse) {
+                                bsCollapse.hide();
+                            }
+                        }
+                    });
+
+                    // Rotate chevron icon
+                    const trigger = document.querySelector(`[href="#${collapse.id}"]`);
+                    if (trigger) {
+                        const icon = trigger.querySelector('.collapse-icon');
+                        if (icon) {
+                            icon.style.transform = 'rotate(180deg)';
+                        }
+                    }
+                });
+
+                collapse.addEventListener('hide.bs.collapse', function() {
+                    // Reset chevron icon
+                    const trigger = document.querySelector(`[href="#${collapse.id}"]`);
+                    if (trigger) {
+                        const icon = trigger.querySelector('.collapse-icon');
+                        if (icon) {
+                            icon.style.transform = 'rotate(0deg)';
+                        }
+                    }
+                });
+            });
+
+            // Prevent collapse toggle click when sidebar is collapsed
+            document.querySelectorAll('.sidebar-nav > .nav-item > .nav-link[data-bs-toggle="collapse"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (!isMobile() && wrapper.classList.contains("sidebar-collapsed")) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+                });
+            });
+
+            // Close sidebar on mobile when clicking submenu links
+            document.querySelectorAll('.submenu .nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (isMobile() && wrapper.classList.contains("sidebar-open")) {
+                        setTimeout(() => toggleSidebar(), 200);
+                    }
+                });
+            });
+
+            // Handle window resize
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function() {
+                    if (!isMobile()) {
+                        backdrop.classList.remove("show");
+                        wrapper.classList.remove("sidebar-open");
+                        document.body.style.overflow = "";
+                    } else {
+                        wrapper.classList.remove("sidebar-collapsed");
+                    }
+                }, 250);
+            });
+
+            // Restore sidebar state from localStorage
+            if (!isMobile() && localStorage.getItem('sidebarCollapsed') === 'true') {
+                wrapper.classList.add("sidebar-collapsed");
+                const icon = menuToggle.querySelector('i');
+                icon.classList.remove('fa-angles-left');
+                icon.classList.add('fa-angles-right');
+            }
+        })();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

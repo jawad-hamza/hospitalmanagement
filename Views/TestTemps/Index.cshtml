@@ -1,0 +1,131 @@
+@model IEnumerable<hospitalproject.Models.TestTemp>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TestName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TestFee)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LoweLimitr)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UpperLimit)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ApproxDays)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ApproxHour)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ApproxMinut)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Remarks)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeptId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CatId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TestToolId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Groups)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Display)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DisplayOnReport)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gsort)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MainDeptId)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TestName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TestFee)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LoweLimitr)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UpperLimit)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ApproxDays)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ApproxHour)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ApproxMinut)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Remarks)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeptId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CatId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TestToolId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Groups)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Display)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DisplayOnReport)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Gsort)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MainDeptId)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.TestId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.TestId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.TestId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,143 @@
+@model IEnumerable<hospitalproject.Models.Account>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Autokey)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Parentnode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AcDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AcType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Bankname)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Bankaccountnumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Bankaddress)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OperationType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Modifier)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LastModified)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Address)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Phone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Descn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.City)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Country)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Mobile)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NicNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Autokey)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Parentnode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AcDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AcType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Bankname)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Bankaccountnumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Bankaddress)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OperationType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Modifier)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LastModified)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Address)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Phone)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Descn)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.City)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Country)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Mobile)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NicNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.AccountId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.AccountId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.AccountId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

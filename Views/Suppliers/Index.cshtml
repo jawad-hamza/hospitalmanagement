@@ -1,0 +1,119 @@
+@model IEnumerable<hospitalproject.Models.Supplier>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Address)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PhoneNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MobileNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SupplierCreationDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nic)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Citycode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Countrycode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Accountid)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DbStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ByDefault)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Modifier)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LastModified)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OperationType)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Address)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PhoneNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MobileNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SupplierCreationDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nic)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Citycode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Countrycode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Accountid)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DbStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ByDefault)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Modifier)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LastModified)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OperationType)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.SupplierId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.SupplierId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.SupplierId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

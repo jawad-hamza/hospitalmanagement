@@ -1,0 +1,64 @@
+@model hospitalproject.Models.SystemRegistration
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>SystemRegistration</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="SregId" />
+            <div class="form-group">
+                <label asp-for="SystemNam" class="control-label"></label>
+                <input asp-for="SystemNam" class="form-control" />
+                <span asp-validation-for="SystemNam" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SystemMac" class="control-label"></label>
+                <input asp-for="SystemMac" class="form-control" />
+                <span asp-validation-for="SystemMac" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RegDate" class="control-label"></label>
+                <input asp-for="RegDate" class="form-control" />
+                <span asp-validation-for="RegDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RegBy" class="control-label"></label>
+                <input asp-for="RegBy" class="form-control" />
+                <span asp-validation-for="RegBy" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                <input asp-for="Status" class="form-control" />
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SystemLocationId" class="control-label"></label>
+                <select asp-for="SystemLocationId" class="form-control" asp-items="ViewBag.SystemLocationId"></select>
+                <span asp-validation-for="SystemLocationId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="License" class="control-label"></label>
+                <input asp-for="License" class="form-control" />
+                <span asp-validation-for="License" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

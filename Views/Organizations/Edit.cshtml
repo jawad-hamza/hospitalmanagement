@@ -1,0 +1,99 @@
+@model hospitalproject.Models.Organization
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Organization</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="OrgCode" />
+            <div class="form-group">
+                <label asp-for="OrgName" class="control-label"></label>
+                <input asp-for="OrgName" class="form-control" />
+                <span asp-validation-for="OrgName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OrgAddress" class="control-label"></label>
+                <input asp-for="OrgAddress" class="form-control" />
+                <span asp-validation-for="OrgAddress" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OrgPhone1" class="control-label"></label>
+                <input asp-for="OrgPhone1" class="form-control" />
+                <span asp-validation-for="OrgPhone1" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OrgPhone2" class="control-label"></label>
+                <input asp-for="OrgPhone2" class="form-control" />
+                <span asp-validation-for="OrgPhone2" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OrgCell" class="control-label"></label>
+                <input asp-for="OrgCell" class="form-control" />
+                <span asp-validation-for="OrgCell" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OrgEmail" class="control-label"></label>
+                <input asp-for="OrgEmail" class="form-control" />
+                <span asp-validation-for="OrgEmail" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OrgSite" class="control-label"></label>
+                <input asp-for="OrgSite" class="form-control" />
+                <span asp-validation-for="OrgSite" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OrgPic" class="control-label"></label>
+                <input asp-for="OrgPic" class="form-control" />
+                <span asp-validation-for="OrgPic" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OrgLogo" class="control-label"></label>
+                <input asp-for="OrgLogo" class="form-control" />
+                <span asp-validation-for="OrgLogo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ShortCode" class="control-label"></label>
+                <input asp-for="ShortCode" class="form-control" />
+                <span asp-validation-for="ShortCode" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DefaultFee" class="control-label"></label>
+                <input asp-for="DefaultFee" class="form-control" />
+                <span asp-validation-for="DefaultFee" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DefaultPrints" class="control-label"></label>
+                <input asp-for="DefaultPrints" class="form-control" />
+                <span asp-validation-for="DefaultPrints" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DefaultPage" class="control-label"></label>
+                <input asp-for="DefaultPage" class="form-control" />
+                <span asp-validation-for="DefaultPage" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OrgPhone" class="control-label"></label>
+                <input asp-for="OrgPhone" class="form-control" />
+                <span asp-validation-for="OrgPhone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

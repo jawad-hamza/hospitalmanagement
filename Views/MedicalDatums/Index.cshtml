@@ -1,0 +1,197 @@
+@model IEnumerable<hospitalproject.Models.MedicalDatum>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AppId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.History)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Examination)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Diagnose)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Intervention)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Plan)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Treatment)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CheckupDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Remarks)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Antinatel)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Lmp)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Edd)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Weeks)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gravidity)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Parity)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TestRecom)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AntRemarks)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Delivery)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeliveryType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BabyGender)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AC)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeliveryDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Complications)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeliveryRemarks)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TreatedBy)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Misc)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PatientId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AppId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.History)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Examination)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Diagnose)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Intervention)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Plan)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Treatment)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CheckupDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Remarks)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Antinatel)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Lmp)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Edd)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Weeks)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Gravidity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Parity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TestRecom)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AntRemarks)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Delivery)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeliveryType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BabyGender)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AC)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeliveryDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Complications)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeliveryRemarks)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TreatedBy)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Misc)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Mdid">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Mdid">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Mdid">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
